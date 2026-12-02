@@ -48,7 +48,7 @@ from pmoa_tts_reconstruction import load_pmoa_tts
 dataset = load_pmoa_tts()
 ```
 
-**Note:** On macOS and Windows, when running this code from a Python script, place the `load_pmoa_tts()` call inside `if __name__ == "__main__":` because source downloads use multiprocessing. See the reconstruction package README for details.
+**Note:** When running this code from a Python script, place the `load_pmoa_tts()` call inside `if __name__ == "__main__":` because source downloads use multiprocessing. See the reconstruction package README for details.
 
 `load_pmoa_tts()` downloads the dataset from [Hugging Face](https://huggingface.co/datasets/snoroozi/pmoa-tts), rebuilds its hash-indexed annotations from the cited PubMed Central articles, and returns the three splits (`train_L33`, `train_DSR1`, `case_study_100`) as a Hugging Face `DatasetDict` with readable annotations and timestamps.
 

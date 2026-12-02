@@ -21,7 +21,8 @@ pip install ./pmoa-tts-reconstruction
 
 Alternatively, run `pip install .` from inside `pmoa-tts-reconstruction/`.
 
-Python >= 3.9. The dependencies (`datasets`, `huggingface_hub`, `pyarrow`, `lxml`, `requests`) are installed by pip.
+Python >= 3.9 (tested with Python 3.15). The dependencies (`datasets`, `huggingface_hub`, `pyarrow`, `lxml`, `requests`)
+are installed by pip.
 
 ## Use
 
@@ -90,7 +91,7 @@ cases:
 
 Rebuilding all three splits for the first time downloads about 52,000 articles (0.8 GB of cached text) and takes
 about 5 minutes with 16 download processes. With a warm cache, it takes under 2 minutes. Peak memory is about 2.5 GB
-for all three splits, and less for a single split. The downloads run in worker processes, so on macOS and Windows call
+for all three splits, and less for a single split. The downloads run in worker processes, so in a Python script call
 `load_pmoa_tts()` under `if __name__ == "__main__":`. Only public data is requested.
 
 ## Layout
