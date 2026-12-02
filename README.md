@@ -16,55 +16,55 @@ This repository provides the codebase for timeline extraction, forecasting exper
 - `forecasting_results/`: Code and results for forecasting experiments on the textual time series data.
 - `survival_analyses/`: Tools and analyses for survival prediction tasks using the extracted timelines.
 - `TTS_evaluation/`: Evaluation scripts assessing the quality of the extracted timelines.
+- `pmoa-tts-reconstruction/`: Python package for reconstructing the readable annotations from the hash-indexed Hugging Face dataset.
 
 Each subdirectory contains its own `README.md` with detailed instructions and information.
 
 ## 🛠️ Getting Started
 
-1. **Clone the repository:**
-
-   ```
-   bash
-   git clone https://github.com/jcweiss2/pmoa_tts.git
-   cd pmoa_tts
-   ```
-
-2. **Set up the environment:**
-
-   Ensure you have Python 3.10 or higher installed. It's recommended to use a virtual environment.
-
-   ```
-   conda create -n pmoa_tts python 3.10 
-   conda activate pmoa_tts 
-   conda install pandas scikit-learn numpy tensorboard -c conda-forge 
-   conda install pytorch torchvision torchaudio -c pytorch 
-   pip install transformers 
-   pip install argparse 
-   conda install jupyter -c conda-forge 
-   pip install sentencepiece
-   ```
-
-3. **Access the PMOA-TTS dataset**
-The dataset is available on [Hugging Face](https://huggingface.co/datasets/snoroozi/pmoa-tts). You can download it using the datasets library.
-
-```
-from datasets import load_dataset
-dataset = load_dataset("snoroozi/pmoa-tts")
-```
-
-`load_dataset("snoroozi/pmoa-tts")` loads the raw hash-indexed release, in which annotations derived from case reports under a CC BY-NC-ND license are stored as opaque identifiers instead of readable text. The recommended way to obtain all readable annotations is `load_pmoa_tts()` from the [`pmoa-tts-reconstruction/`](pmoa-tts-reconstruction/) package, which rebuilds them from the PubMed Central articles (its two dictionaries are stored with Git LFS):
+**Step 1: Clone the repository**
 
 ```bash
+git clone https://github.com/jcweiss2/pmoa_tts.git
+cd pmoa_tts
 git lfs pull
+```
+
+[Git LFS](https://git-lfs.com) is required to download the two reconstruction dictionaries (181 MB) in [`pmoa-tts-reconstruction/`](pmoa-tts-reconstruction/); `git lfs pull` fetches them if the clone did not.
+
+**Step 2: Install the reconstruction package**
+
+```bash
 pip install ./pmoa-tts-reconstruction
 ```
 
+The package supports Python 3.9 or newer, and pip installs its required dependencies. The research environment in Step 4 is not needed.
+
+**Step 3: Access the PMOA-TTS dataset**
+
 ```python
 from pmoa_tts_reconstruction import load_pmoa_tts
+
 dataset = load_pmoa_tts()
 ```
 
-See [`pmoa-tts-reconstruction/README.md`](pmoa-tts-reconstruction/README.md) for details.
+`load_pmoa_tts()` downloads the dataset from [Hugging Face](https://huggingface.co/datasets/snoroozi/pmoa-tts), rebuilds its hash-indexed annotations from the cited PubMed Central articles, and returns the three splits (`train_L33`, `train_DSR1`, `case_study_100`) as a Hugging Face `DatasetDict` with readable annotations and timestamps.
+
+Hugging Face's standard `load_dataset("snoroozi/pmoa-tts")` returns the raw hash-indexed release instead, in which annotations derived from case reports under a CC BY-NC-ND license are stored as opaque identifiers rather than readable text. See [`pmoa-tts-reconstruction/README.md`](pmoa-tts-reconstruction/README.md) for details and further options.
+
+**Step 4: Environment setup for research experiments (optional)**
+
+These steps set up an environment for the research code in this repository (see each subdirectory's `README.md`); they are not required for `load_pmoa_tts()`. Ensure you have Python 3.10 or higher installed. It's recommended to use a virtual environment.
+
+```bash
+conda create -n pmoa_tts python=3.10
+conda activate pmoa_tts
+conda install pandas scikit-learn numpy tensorboard -c conda-forge
+conda install pytorch torchvision torchaudio -c pytorch
+pip install transformers
+conda install jupyter -c conda-forge
+pip install sentencepiece
+```
 
 ## 📄 Dataset Details
 
