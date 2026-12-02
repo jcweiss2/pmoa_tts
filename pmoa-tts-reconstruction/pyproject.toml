@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pmoa-tts-reconstruction"
+dynamic = ["version"]
+description = "Rebuild the readable PMOA-TTS dataset from its hash-indexed Hugging Face release."
+readme = "README.md"
+license = "CC-BY-NC-SA-4.0"
+requires-python = ">=3.9"
+dependencies = [
+    "datasets",
+    "huggingface_hub",
+    "pyarrow",
+    "lxml",
+    "requests",
+]
+
+[tool.setuptools]
+packages = ["pmoa_tts_reconstruction", "pmoa_tts_reconstruction.data"]
+
+[tool.setuptools.package-data]
+"pmoa_tts_reconstruction.data" = ["*.pkl.gz"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pmoa_tts_reconstruction.__version__" }

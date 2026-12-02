@@ -1,0 +1,6 @@
+# Python build artifacts and caches (pip install writes build/ and *.egg-info/ next to the sources)
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]

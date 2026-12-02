@@ -52,12 +52,29 @@ from datasets import load_dataset
 dataset = load_dataset("snoroozi/pmoa-tts")
 ```
 
+`load_dataset("snoroozi/pmoa-tts")` loads the raw hash-indexed release, in which annotations derived from case reports under a CC BY-NC-ND license are stored as opaque identifiers instead of readable text. The recommended way to obtain all readable annotations is `load_pmoa_tts()` from the [`pmoa-tts-reconstruction/`](pmoa-tts-reconstruction/) package, which rebuilds them from the PubMed Central articles (its two dictionaries are stored with Git LFS):
+
+```bash
+git lfs pull
+pip install ./pmoa-tts-reconstruction
+```
+
+```python
+from pmoa_tts_reconstruction import load_pmoa_tts
+dataset = load_pmoa_tts()
+```
+
+See [`pmoa-tts-reconstruction/README.md`](pmoa-tts-reconstruction/README.md) for details.
+
 ## 📄 Dataset Details
 
-- **Number of Records:** Approximately 174,000 case reports  
+- **Number of Records:** in the current Hugging Face release, one per case report with a valid textual time series (the two training splits annotate the same case reports)  
+  - `train_L33`: 124,348 records (Llama 3.3)  
+  - `train_DSR1`: 124,348 records (DeepSeek R1)  
+  - `case_study_100`: 88 records  
 - **Data Format:** Parquet files, compatible with Hugging Face Datasets and pandas  
 - **Languages:** English  
-- **License:** CC BY-NC-SA 4.0  
+- **License:** CC BY-NC-SA 4.0 for the annotations and metadata (see License below)  
 - **Tags:** clinical, time-series, biomedical, text  
 - **Tasks Supported:** Text Classification, Time Series Forecasting  
 
@@ -66,14 +83,15 @@ Each data point includes:
 - **Textual Time Series:** A sequence of timestamped clinical events  
 - **Demographics:** Age, sex, and ethnicity (when available)  
 - **Diagnoses:** Extracted diagnoses from the case report  
-- **Death Information:** Observed time and death event indicator  
 
 For more details, visit the [Hugging Face dataset page](https://huggingface.co/datasets/snoroozi/pmoa-tts).
 
 ## 📜 License
 
 The dataset is derived from publicly available PubMed Open Access case reports.  
-All annotations and metadata are released under the **CC BY-NC-SA 4.0** license.
+The released annotations and metadata are licensed under the **CC BY-NC-SA 4.0** license. Reuse conditions for the underlying PMC source articles vary by article and remain governed by each article's own license. Some source articles are distributed under CC BY-NC-ND licenses; the annotations derived from them are published on Hugging Face in hash-indexed form (see *Access the PMOA-TTS dataset* above).
+
+The reconstruction software in [`pmoa-tts-reconstruction/`](pmoa-tts-reconstruction/), including its two dictionaries, is licensed under CC BY-NC-SA 4.0; see [`pmoa-tts-reconstruction/LICENSE`](pmoa-tts-reconstruction/LICENSE). That license applies only to the contents of that folder.
 
 ## 🙏 Acknowledgments
 
