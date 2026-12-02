@@ -4,7 +4,7 @@
 
 ## 📚 Overview
 
-PMOA-TTS is the first large-scale, openly available dataset of 124,699 PubMed Open Access (PMOA) case reports, each converted into structured (event, time) timelines via a scalable LLM-based pipeline.
+PMOA-TTS is the first large-scale, openly available dataset of 124,699 clinical case reports obtained from the non-commercial-use collection of the [PubMed Central (PMC) Open Access Subset](https://pmc.ncbi.nlm.nih.gov/tools/openftlist/), each converted into structured (event, time) timelines via a scalable LLM-based pipeline.
 
 Our approach combines heuristic filtering with Llama 3.3 to identify single-patient case reports, followed by prompt-driven extraction using Llama 3.3 and DeepSeek R1, resulting in over 5.6 million timestamped clinical events.
 
@@ -96,7 +96,7 @@ The reconstruction software in [`pmoa-tts-reconstruction/`](pmoa-tts-reconstruct
 ## 🙏 Acknowledgments
 
 This dataset was generated as part of research at the **National Library of Medicine (NLM)** at the **National Institutes of Health (NIH)** and **Carnegie Mellon University (CMU)**.  
-We thank the **PubMed Open Access initiative** and the authors of the case reports that made this work possible.
+We thank the team responsible for maintaining the PubMed Central (PMC) Open Access Subset and the authors of the case reports that made this work possible.
 
 ## 📄 Citation
 
