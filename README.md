@@ -110,10 +110,12 @@ If you use PMOA-TTS in your research, please cite our papers:
   year={2025}}
 
 @inproceedings{noroozizadeh2026forecasting,
-  title={Forecasting Clinical Risk from Textual Time Series: Structuring Narratives for Temporal AI in Healthcare},
-  author={Noroozizadeh, Shariar and Kumar, Sayantan and Weiss, Jeremy},
+  title={Forecasting clinical risk from textual time series: structuring narratives for temporal AI in healthcare},
+  author={Noroozizadeh, Shahriar and Kumar, Sayantan and Weiss, Jeremy C},
   booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
   volume={40},
+  number={46},
+  pages={39080--39088},
   year={2026}
 }
 
