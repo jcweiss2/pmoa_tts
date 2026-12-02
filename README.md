@@ -100,7 +100,7 @@ We thank the **PubMed Open Access initiative** and the authors of the case repor
 
 ## 📄 Citation
 
-If you use PMOA-TTS in your research, please cite our preprints:
+If you use PMOA-TTS in your research, please cite our papers:
 
 ```bibtex
 @article{noroozizadeh2025pmoa,
@@ -109,10 +109,25 @@ If you use PMOA-TTS in your research, please cite our preprints:
   journal={arXiv preprint arXiv:2505.20323},
   year={2025}}
 
-@article{noroozizadeh2025forecasting,
-  title={Forecasting from Clinical Textual Time Series: Adaptations of the Encoder and Decoder Language Model Families},
-  author={Noroozizadeh, Shahriar and Kumar, Sayantan and Weiss, Jeremy C},
-  journal={arXiv preprint arXiv:2504.10340},
-  year={2025}
+@inproceedings{noroozizadeh2026forecasting,
+  title={Forecasting Clinical Risk from Textual Time Series: Structuring Narratives for Temporal AI in Healthcare},
+  author={Noroozizadeh, Shariar and Kumar, Sayantan and Weiss, Jeremy},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume={40},
+  year={2026}
+}
+
+@inproceedings{noroozizadeh26reconstructing,
+  author    = {Noroozizadeh, Shahriar and Weiss, Jeremy},
+  title     = {Reconstructing Sepsis Trajectories from Clinical Case Reports Using LLMs:
+               The Textual Time Series Corpus for Sepsis},
+  booktitle = {Proceedings of the 7th Conference on Health, Inference, and Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {333},
+  pages     = {10--51},
+  year      = {2026},
+  publisher = {PMLR},
+  address   = {Online},
+  url       = {https://proceedings.mlr.press/v333/noroozizadeh26a.html}
 }
    
