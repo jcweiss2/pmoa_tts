@@ -1,6 +1,6 @@
 # PMOA-TTS: PubMed Open Access Textual Time Series
 
-📄 This repository accompanies the paper: [PMOA-TTS: Introducing the PubMed Open Access Textual Times Series Corpus](https://arxiv.org/abs/2505.20323).
+📄 This repository accompanies the paper: [PMOA-TTS: Temporally annotated longitudinal textual time series from PubMed Open Access clinical case reports](https://arxiv.org/abs/2505.20323).
 
 ## 📚 Overview
 
